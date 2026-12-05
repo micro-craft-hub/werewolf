@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ليلة الذئاب — لعبة القعدة والراوي التونسي</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: #0b1120;
+        color: #f8fafc;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 24px 16px;
+      }
+      .container {
+        width: 100%;
+        max-width: 470px;
+        background: #1e293b;
+        border: 1px solid #334155;
+        border-radius: 16px;
+        padding: 22px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      }
+      h1 {
+        margin: 0 0 6px;
+        font-size: 1.6rem;
+        text-align: center;
+        color: #f8fafc;
+      }
+      .subtitle {
+        margin: 0 0 16px;
+        text-align: center;
+        color: #94a3b8;
+        font-size: 0.9rem;
+      }
+
+      .audio-panel {
+        background: #0f172a;
+        border: 1px solid #334155;
+        border-radius: 12px;
+        padding: 12px;
+        margin-bottom: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .audio-row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      select {
+        flex: 1;
+        min-width: 160px;
+        padding: 8px 10px;
+        border-radius: 8px;
+        border: 1px solid #475569;
+        background: #1e293b;
+        color: #f8fafc;
+        font-size: 0.88rem;
+      }
+      .btn {
+        background: #38bdf8;
+        color: #0f172a;
+        border: none;
+        padding: 11px 16px;
+        font-size: 0.95rem;
+        font-weight: 700;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: 0.15s;
+      }
+      .btn:hover {
+        background: #7dd3fc;
+      }
+      .btn-sm {
+        padding: 8px 12px;
+        font-size: 0.85rem;
+      }
+      .btn-secondary {
+        background: #334155;
+        color: #f8fafc;
+      }
+      .btn-secondary:hover {
+        background: #475569;
+      }
+      .btn-danger {
+        background: #ef4444;
+        color: #fff;
+      }
+      .btn-danger:hover {
+        background: #dc2626;
+      }
+      .btn-success {
+        background: #22c55e;
+        color: #052e16;
+      }
+      .btn-success:hover {
+        background: #4ade80;
+      }
+      .input-row {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+      input[type="text"] {
+        flex: 1;
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid #475569;
+        background: #0f172a;
+        color: #f8fafc;
+        font-size: 0.95rem;
+      }
+      .player-list {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .player-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #0f172a;
+        padding: 10px 14px;
+        border-radius: 10px;
+        border: 1px solid #334155;
+      }
+      .remove-btn {
+        background: transparent;
+        border: none;
+        color: #f87171;
+        font-weight: bold;
+        cursor: pointer;
+        font-size: 1rem;
+      }
+      .role-card {
+        background: #0f172a;
+        border: 2px solid #38bdf8;
+        border-radius: 14px;
+        padding: 20px;
+        text-align: center;
+        margin: 14px 0;
+      }
+      .role-title {
+        font-size: 1.45rem;
+        font-weight: 800;
+        margin: 8px 0;
+        color: #38bdf8;
+      }
+      .role-desc {
+        color: #cbd5e1;
+        font-size: 0.92rem;
+        line-height: 1.6;
+      }
+      .phase-box {
+        background: #0f172a;
+        border: 1px solid #475569;
+        border-radius: 12px;
+        padding: 16px;
+        margin-bottom: 14px;
+        text-align: center;
+      }
+      .phase-badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 0.82rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+        background: #1e293b;
+        color: #38bdf8;
+      }
+      .narrator-line {
+        font-size: 1rem;
+        color: #f1f5f9;
+        line-height: 1.6;
+        min-height: 48px;
+      }
+      .vote-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #0f172a;
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid #334155;
+        margin-bottom: 8px;
+      }
+      .vote-controls {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .vote-count {
+        font-weight: 800;
+        color: #fbbf24;
+        min-width: 24px;
+        text-align: center;
+      }
+      .dead {
+        opacity: 0.45;
+        text-decoration: line-through;
+      }
+      .hidden {
+        display: none;
+      }
+      .status-msg {
+        text-align: center;
+        color: #fbbf24;
+        font-size: 0.92rem;
+        min-height: 22px;
+        margin-bottom: 10px;
+      }
+      .stack {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .hint {
+        font-size: 0.8rem;
+        color: #94a3b8;
+        line-height: 1.45;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>ليلة الذئاب</h1>
+      <p class="subtitle">توزيع أدوار عشوائي + راوي بالتونسية</p>
+
+      <div class="audio-panel">
+        <div class="audio-row">
+          <button class="btn btn-secondary btn-sm" id="audioBtn">
+            🔊 تفعيل صوت الراوي
+          </button>
+          <button class="btn btn-secondary btn-sm" id="ambientBtn">
+            <button class="btn btn-secondary btn-sm" id="boostBtn">
+              📢 صوت: عادي
+            </button>
+            🍃 خلفية: شغّالة
+          </button>
+          <select id="voiceSelect" title="صوت المتصفح الاحتياطي">
+            <option value="">صوت المتصفح الافتراضي</option>
+          </select>
+        </div>
+        <div class="hint" id="audioSourceStatus">
+          يفتّش أولاً على ملف <code>audio/&lt;cue&gt;.mp3</code>، وإذا مش موجود
+          يستعمل صوت المتصفح.
+        </div>
+      </div>
+
+      <div id="status" class="status-msg"></div>
+
+      <!-- 1. Setup Screen -->
+      <div class="audio-panel" id="roomPanel">
+        <div class="audio-row">
+          <input
+            type="text"
+            id="roomCodeInput"
+            placeholder="كود الغرفة (مثال: 4829)"
+            maxlength="10"
+            style="min-width: 120px"
+          />
+          <button class="btn btn-secondary btn-sm" id="createRoomBtn">
+            ➕ غرفة جديدة
+          </button>
+          <button class="btn btn-secondary btn-sm" id="joinRoomBtn">
+            🔗 دخول
+          </button>
+        </div>
+        <div class="hint" id="roomStatus">
+          الوضع الحالي: محلي (أضف إعدادات Firebase لتفعيل صوت الراوي على
+          التليفونات الكل).
+        </div>
+      </div>
+      <div id="setupScreen">
+        <div class="input-row">
+          <input
+            type="text"
+            id="playerNameInput"
+            placeholder="اكتب اسم اللاعب..."
+            maxlength="20"
+            onkeydown="if(event.key==='Enter'){event.preventDefault();forceAddPlayer();}"
+          />
+          <button
+            type="button"
+            class="btn"
+            id="addPlayerBtn"
+            onclick="forceAddPlayer()"
+          >
+            إضافة
+          </button>
+        </div>
+
+        <ul class="player-list" id="playersList"></ul>
+
+        <button class="btn" id="startGameBtn" style="width: 100%">
+          وزّع الأدوار بالقرعة
+        </button>
+      </div>
+
+      <!-- 2. Secret Role Reveal Screen -->
+      <div id="revealScreen" class="hidden">
+        <p style="text-align: center; color: #94a3b8; margin-top: 0">
+          كل واحد يضغط على اسمو باش يشوف دورو في السكات:
+        </p>
+        <div id="playerButtons" class="stack" style="margin-bottom: 16px"></div>
+
+        <div id="roleCard" class="role-card hidden">
+          <div
+            id="activePlayerLabel"
+            style="font-size: 0.88rem; color: #94a3b8"
+          ></div>
+          <div id="roleTitle" class="role-title"></div>
+          <div id="roleDesc" class="role-desc"></div>
+          <button
+            class="btn btn-secondary"
+            id="hideRoleBtn"
+            style="margin-top: 14px"
+          >
+            خبّي الدور
+          </button>
+        </div>
+
+        <div class="stack">
+          <button class="btn btn-success" id="beginNightBtn">
+            🌙 ابدأ الليل
+          </button>
+          <button class="btn btn-danger" id="resetFromRevealBtn">
+            لعبة جديدة
+          </button>
+        </div>
+      </div>
+
+      <!-- 3. Night Sequence Screen -->
+      <div id="nightScreen" class="hidden">
+        <div class="phase-box">
+          <div class="phase-badge" id="nightBadge">مرحلة الليل</div>
+          <div id="nightNarratorText" class="narrator-line">
+            جاري تحضير الليل...
+          </div>
+        </div>
+
+        <div class="stack">
+          <button class="btn btn-secondary" id="skipNightBtn">
+            ⏭️ تعدّى للنهار والتصويت
+          </button>
+          <button class="btn btn-danger" id="abortNightBtn">
+            إيقاف وإعادة البدء
+          </button>
+        </div>
+      </div>
+
+      <!-- 4. Day & Voting Screen -->
+      <div id="dayScreen" class="hidden">
+        <div class="phase-box">
+          <div class="phase-badge" style="color: #fbbf24">
+            النهار — نقاش وتصويت
+          </div>
+          <div class="narrator-line" style="font-size: 0.92rem; color: #cbd5e1">
+            احكيوا شكون المريب، زيدوا أو نقصوا الأصوات، ومن بعد احسموا التصويت.
+          </div>
+        </div>
+
+        <div id="voteList" style="margin-bottom: 14px"></div>
+
+        <div class="stack">
+          <button class="btn btn-success" id="resolveVoteBtn">
+            ⚖️ احسم التصويت
+          </button>
+          <button class="btn" id="nextNightBtn">🌙 الليلة الجاية</button>
+          <button class="btn btn-danger" id="resetFromDayBtn">
+            لعبة جديدة
+          </button>
+        </div>
+      </div>
+
+      <!-- 5. Game Over Screen -->
+      <div id="gameOverScreen" class="hidden">
+        <div class="role-card" style="border-color: #22c55e">
+          <div id="winnerTitle" class="role-title" style="color: #4ade80"></div>
+          <div id="winnerSummary" class="role-desc"></div>
+        </div>
+        <div id="finalRoster" style="margin-bottom: 14px"></div>
+        <button class="btn" id="playAgainBtn" style="width: 100%">
+          العب مرة أخرى
+        </button>
+      </div>
+    </div>
+
+    <script>
+      const NARRATOR_LINES = {
+        roles_dealt:
+          "توزّعت الأدوار ... كل واحد يطلّ على دوره في السكات على تليفونو، .",
+        nightStart: (n) =>
+          `... الليلة رقم ${n} والظلام غطّى كل شي. الناس الكل تسكّر عينيها وتبقى هادية.`,
+        wolvesWake: "الذئاب يفيقوا... حلّوا عينيكم .",
+        wolvesSleep: "الذئاب يسكّروا عينيهم .",
+        doctorWake: "الطبيب يفيق....",
+        doctorSleep: "الطبيب يسكّر عينيه.",
+        seerWake: "العرافة تفيق... ",
+        seerSleep: "العرافة تسكّر عينيها.",
+        morning: "طلع الصباح على القرية... الكل يحلّ عينيه..",
+        eliminated: (name) => `القرار صار بالتصويت... ${name} خرج من اللعبة.`,
+        tie: "الأصوات تعادلت... اليوم محدش يخرج، والشك مازال قائم.",
+        noVotes: "ما صار حتى صوت اليوم... القرية عدّاتها من غير إقصاء.",
+      };
+
+      const playersNameInput = document.getElementById("playersNameInput");
+      const addPlayersBtn = document.getElementById("addPlayerBtn");
+      const playersListEl = document.getElementById("playerList");
+      const startGameBtn = document.getElementById("startGameBtn");
+      const status = document.getElementById("status");
+      const audioBtn = document.getElementById("audioBtn");
+      const voiceSelect = document.getElementById("voiceSelect");
+      const audioSourceStatus = document.getElementById("audioSourceStatus");
+
+      const setupScreen = document.getElementById("setupScreen");
+      const revealScreen = document.getElementById("revealScreen");
+      const nightScreen = document.getElementById("nightScreen");
+      const dayScreen = document.getElementById("dayScreen");
+      const gameOverScreen = document.getElementById("gameOverScreen");
+
+      const playerButtonsEl = document.getElementById("playerButtons");
+      const roleCard = document.getElementById("roleCard");
+      const activePlayerLabel = document.getElementById("activePlayerLabel");
+      const roleTitle = document.getElementById("roleTitle");
+      const roleDesc = document.getElementById("roleDesc");
+      const hideRoleBtn = document.getElementById("hideRoleBtn");
+      const beginNightBtn = document.getElementById("beginNightBtn");
+      const resetFromRevealBtn = document.getElementById("resetFromRevealBtn");
+
+      const nightBadge = document.getElementById("nightBadge");
+      const nightNarratorText = document.getElementById("nightNarratorText");
+      const skipNightBtn = document.getElementById("skipNightBtn");
+      const abortNightBtn = document.getElementById("abortNightBtn");
+
+      const voteListEl = document.getElementById("voteList");
+      const resolveVoteBtn = document.getElementById("resolveVoteBtn");
+      const nextNightBtn = document.getElementById("nextNightBtn");
+      const resetFromDayBtn = document.getElementById("resetFromDayBtn");
+
+      const winnerTitle = document.getElementById("winnerTitle");
+      const winnerSummary = document.getElementById("winnerSummary");
+      const finalRoster = document.getElementById("finalRoster");
+      const playAgainBtn = document.getElementById("playAgainBtn");
+
+      let players = [];
+      let gamePlayers = [];
+      let voiceEnabled = false;
+      let nightTimeouts = [];
+      let nightNumber = 1;
+      let currentAudio = null;
+      let availableVoices = [];
+
+      const ROLE_INFO = {
+        Werewolf: {
+          title: "🐺 ذئب (Werewolf)",
+          desc: "إنت من الذئاب... تفيق في الليل وتتفاهموا في السكات باش تختاروا ضحية من القرية.",
+        },
+        Seer: {
+          title: "🔮 عرافة (Seer)",
+          desc: "كل ليلة تفيق وتختار لاعب واحد باش تعرف إذا كان ذئب ولا من أهل القرية.",
+        },
+        Doctor: {
+          title: "🛡️ طبيب (Doctor)",
+          desc: "كل ليلة تفيق وتختار لاعب تحميه من هجوم الذئاب.",
+        },
+        Villager: {
+          title: "🏡 قروي (Villager)",
+          desc: "ركّز في النهار، ناقش مع الجماعـة، وصوّت باش تخرجوا الذئاب.",
+        },
+      };
+
+      function populateVoices() {
+        if (!("speechSynthesis" in window)) return;
+        availableVoices = window.speechSynthesis.getVoices();
+        const previous = voiceSelect.value;
+        voiceSelect.innerHTML =
+          '<option value="">صوت المتصفح الافتراضي</option>';
+        availableVoices.forEach((v, idx) => {
+          const opt = document.createElement("option");
+          opt.value = String(idx);
+          opt.textContent = `${v.name} (${v.lang})`;
+          voiceSelect.appendChild(opt);
+        });
+        if (previous) voiceSelect.value = previous;
+      }
+
+      if ("speechSynthesis" in window) {
+        populateVoices();
+        window.speechSynthesis.onvoiceschanged = populateVoices;
+      }
+
+      function stopAllAudio() {
+        if (currentAudio) {
+          currentAudio.pause();
+          currentAudio.currentTime = 0;
+          currentAudio = null;
+        }
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+      }
+
+      function speakFallback(text) {
+        if (!("speechSynthesis" in window)) return;
+        const utterance = new SpeechSynthesisUtterance(text);
+        const selectedIdx = voiceSelect.value;
+        if (selectedIdx !== "" && availableVoices[Number(selectedIdx)]) {
+          utterance.voice = availableVoices[Number(selectedIdx)];
+          utterance.lang = availableVoices[Number(selectedIdx)].lang;
+        } else {
+          utterance.lang = "ar-TN";
+        }
+        utterance.rate = 0.9;
+        window.speechSynthesis.speak(utterance);
+        audioSourceStatus.textContent =
+          "يقرأ بصوت المتصفح الاحتياطي (ما فماش ملف MP3 في مجلد audio/).";
+      }
+
+      function narrate(cueKey, fallbackText) {
+        if (!voiceEnabled) return;
+        stopAllAudio();
+
+        const audioPath = `audio/${cueKey}.mp3`;
+        const audio = new Audio(audioPath);
+        currentAudio = audio;
+
+        audio
+          .play()
+          .then(() => {
+            audioSourceStatus.textContent = `يشغّل الملف الصوتي: ${audioPath}`;
+          })
+          .catch(() => {
+            currentAudio = null;
+            speakFallback(fallbackText);
+          });
+      }
+
+      audioBtn.addEventListener("click", () => {
+        voiceEnabled = !voiceEnabled;
+        audioBtn.textContent = voiceEnabled
+          ? "🔊 صوت الراوي: شغّال"
+          : "🔇 تفعيل صوت الراوي";
+        if (voiceEnabled) {
+          populateVoices();
+          narrate("ready", NARRATOR_LINES.ready);
+        } else {
+          stopAllAudio();
+          audioSourceStatus.textContent = "صوت الراوي مطفأ.";
+        }
+      });
+
+      function showScreen(target) {
+        [
+          setupScreen,
+          revealScreen,
+          nightScreen,
+          dayScreen,
+          gameOverScreen,
+        ].forEach((el) => {
+          el.classList.add("hidden");
+        });
+        target.classList.remove("hidden");
+        statusEl.textContent = "";
+      }
+
+      function clearNightTimers() {
+        nightTimeouts.forEach((id) => clearTimeout(id));
+        nightTimeouts = [];
+        stopAllAudio();
+      }
+
+      function renderPlayers() {
+        playerListEl.innerHTML = "";
+        players.forEach((name, idx) => {
+          const li = document.createElement("li");
+          li.className = "player-item";
+          li.innerHTML = `<span>${idx + 1}. ${name}</span>`;
+          const del = document.createElement("button");
+          del.className = "remove-btn";
+          del.textContent = "✕";
+          del.onclick = () => {
+            players.splice(idx, 1);
+            renderPlayers();
+          };
+          li.appendChild(del);
+          playerListEl.appendChild(li);
+        });
+      }
+
+      function addPlayer() {
+        const name = playerNameInput.value.trim();
+        if (!name) return;
+        if (players.includes(name)) {
+          statusEl.textContent = "الاسم هذا موجود من قبل.";
+          return;
+        }
+        statusEl.textContent = "";
+        players.push(name);
+        playerNameInput.value = "";
+        renderPlayers();
+      }
+
+      addPlayerBtn.addEventListener("click", addPlayer);
+      playerNameInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") addPlayer();
+      });
+
+      function shuffle(array) {
+        const arr = [...array];
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+      }
+
+      function buildRoles(count) {
+        const wolfCount = count >= 8 ? 2 : 1;
+        const roles = [];
+        for (let i = 0; i < wolfCount; i++) roles.push("Werewolf");
+        roles.push("Seer");
+        if (count >= 5) roles.push("Doctor");
+        while (roles.length < count) roles.push("Villager");
+        return shuffle(roles);
+      }
+
+      startGameBtn.addEventListener("click", () => {
+        stopAmbient();
+        if (players.length < 4) {
+          statusEl.textContent = "زيد على الأقل 4 لاعبين باش تبدأ اللعبة.";
+          return;
+        }
+        clearNightTimers();
+        nightNumber = 1;
+        const roles = buildRoles(players.length);
+        gamePlayers = players.map((name, i) => ({
+          name,
+          role: roles[i],
+          alive: true,
+          viewed: false,
+          votes: 0,
+        }));
+
+        roleCard.classList.add("hidden");
+        renderRevealButtons();
+        showScreen(revealScreen);
+        narrate("roles_dealt", NARRATOR_LINES.roles_dealt);
+      });
+
+      function renderRevealButtons() {
+        playerButtonsEl.innerHTML = "";
+        gamePlayers.forEach((p) => {
+          const btn = document.createElement("button");
+          btn.className = "btn btn-secondary";
+          btn.textContent = p.viewed
+            ? `✅ ${p.name} (شاف دورو)`
+            : `👤 ${p.name}`;
+          btn.onclick = () => {
+            p.viewed = true;
+            renderRevealButtons();
+            const info = ROLE_INFO[p.role];
+            activePlayerLabel.textContent = `دور ${p.name} السري`;
+            roleTitle.textContent = info.title;
+            roleDesc.textContent = info.desc;
+            roleCard.classList.remove("hidden");
+          };
+          playerButtonsEl.appendChild(btn);
+        });
+      }
+
+      hideRoleBtn.addEventListener("click", () => {
+        roleCard.classList.add("hidden");
+      });
+
+      function buildNightSteps(nightNum) {
+        const hasDoctor = gamePlayers.some(
+          (p) => p.alive && p.role === "Doctor"
+        );
+        const hasSeer = gamePlayers.some((p) => p.alive && p.role === "Seer");
+
+        const steps = [
+          {
+            delay: 0,
+            cue: "night_start",
+            badge: `الليلة ${nightNum} — هبوط الليل`,
+            text: NARRATOR_LINES.nightStart(nightNum),
+          },
+          {
+            delay: 8500,
+            cue: "wolves_wake",
+            badge: `الليلة ${nightNum} — الذئاب`,
+            text: NARRATOR_LINES.wolvesWake,
+          },
+          {
+            delay: 18000,
+            cue: "wolves_sleep",
+            badge: `الليلة ${nightNum} — نوم الذئاب`,
+            text: NARRATOR_LINES.wolvesSleep,
+          },
+        ];
+
+        let cursor = 22000;
+
+        if (hasDoctor) {
+          steps.push({
+            delay: cursor,
+            cue: "doctor_wake",
+            badge: `الليلة ${nightNum} — الطبيب`,
+            text: NARRATOR_LINES.doctorWake,
+          });
+          cursor += 9000;
+          steps.push({
+            delay: cursor,
+            cue: "doctor_sleep",
+            badge: `الليلة ${nightNum} — نوم الطبيب`,
+            text: NARRATOR_LINES.doctorSleep,
+          });
+          cursor += 4000;
+        }
+
+        if (hasSeer) {
+          steps.push({
+            delay: cursor,
+            cue: "seer_wake",
+            badge: `الليلة ${nightNum} — العرافة`,
+            text: NARRATOR_LINES.seerWake,
+          });
+          cursor += 9000;
+          steps.push({
+            delay: cursor,
+            cue: "seer_sleep",
+            badge: `الليلة ${nightNum} — نوم العرافة`,
+            text: NARRATOR_LINES.seerSleep,
+          });
+          cursor += 4000;
+        }
+
+        steps.push({
+          delay: cursor,
+          cue: "morning",
+          badge: `النهار ${nightNum} — الصباح`,
+          text: NARRATOR_LINES.morning,
+        });
+
+        return { steps, totalDuration: cursor + 5000 };
+      }
+
+      function startNightSequence() {
+        clearNightTimers();
+        showScreen(nightScreen);
+
+        const { steps, totalDuration } = buildNightSteps(nightNumber);
+
+        steps.forEach((step) => {
+          const id = setTimeout(() => {
+            nightBadge.textContent = step.badge;
+            nightNarratorText.textContent = step.text;
+            narrate(step.cue, step.text);
+          }, step.delay);
+          nightTimeouts.push(id);
+        });
+
+        const endId = setTimeout(() => {
+          goToDayPhase();
+          showScreen(dayScreen);
+          startAmbient("morning");
+        }, totalDuration);
+        nightTimeouts.push(endId);
+      }
+
+      beginNightBtn.addEventListener("click", startNightSequence);
+
+      skipNightBtn.addEventListener("click", () => {
+        clearNightTimers();
+        goToDayPhase();
+      });
+
+      function goToDayPhase() {
+        gamePlayers.forEach((p) => {
+          p.votes = 0;
+        });
+        renderVoteList();
+        showScreen(dayScreen);
+      }
+
+      function renderVoteList() {
+        voteListEl.innerHTML = "";
+        gamePlayers.forEach((p) => {
+          const row = document.createElement("div");
+          row.className = `vote-row ${p.alive ? "" : "dead"}`;
+
+          const nameSpan = document.createElement("span");
+          nameSpan.textContent = `${p.name} ${p.alive ? "" : "(خرج)"}`;
+
+          const controls = document.createElement("div");
+          controls.className = "vote-controls";
+
+          if (p.alive) {
+            const minusBtn = document.createElement("button");
+            minusBtn.className = "btn btn-secondary btn-sm";
+            minusBtn.textContent = "-";
+            minusBtn.onclick = () => {
+              if (p.votes > 0) {
+                p.votes--;
+                renderVoteList();
+              }
+            };
+
+            const countSpan = document.createElement("span");
+            countSpan.className = "vote-count";
+            countSpan.textContent = p.votes;
+
+            const plusBtn = document.createElement("button");
+            plusBtn.className = "btn btn-secondary btn-sm";
+            plusBtn.textContent = "+";
+            plusBtn.onclick = () => {
+              p.votes++;
+              renderVoteList();
+            };
+
+            controls.append(minusBtn, countSpan, plusBtn);
+          }
+
+          row.append(nameSpan, controls);
+          voteListEl.appendChild(row);
+        });
+      }
+
+      function checkWinCondition() {
+        const alivePlayers = gamePlayers.filter((p) => p.alive);
+        const aliveWolves = alivePlayers.filter(
+          (p) => p.role === "Werewolf"
+        ).length;
+        const aliveNonWolves = alivePlayers.length - aliveWolves;
+
+        if (aliveWolves === 0) {
+          finishGame(
+            " فازت القرية!",
+            "مبروك للقرية! الذئاب الكل ماتو و الناس رجعت تعيش في أمان."
+          );
+          return true;
+        }
+        if (aliveWolves >= aliveNonWolves) {
+          finishGame(
+            "🐺 فازوا الذئاب!",
+            "الذئاب سيطروا على القرية... الليلة كانت في صفّهم ومبروك عليهم."
+          );
+          return true;
+        }
+        return false;
+      }
+
+      function finishGame(title, summary) {
+        clearNightTimers();
+        winnerTitle.textContent = title;
+        winnerSummary.textContent = summary;
+        narrate("game_over", `${title} ${summary}`);
+
+        finalRoster.innerHTML = "";
+        gamePlayers.forEach((p) => {
+          const div = document.createElement("div");
+          div.className = "vote-row";
+          div.innerHTML = `<span>${p.name} ${
+            p.alive ? "(حي)" : "(خرج)"
+          }</span><strong>${p.role}</strong>`;
+          finalRoster.appendChild(div);
+        });
+
+        showScreen(gameOverScreen);
+      }
+
+      resolveVoteBtn.addEventListener("click", () => {
+        const alive = gamePlayers.filter((p) => p.alive);
+        if (alive.length === 0) return;
+
+        let maxVotes = 0;
+        alive.forEach((p) => {
+          if (p.votes > maxVotes) maxVotes = p.votes;
+        });
+
+        if (maxVotes === 0) {
+          statusEl.textContent = NARRATOR_LINES.noVotes;
+          narrate("no_votes", NARRATOR_LINES.noVotes);
+          return;
+        }
+
+        const topVoted = alive.filter((p) => p.votes === maxVotes);
+        if (topVoted.length > 1) {
+          statusEl.textContent = NARRATOR_LINES.tie;
+          narrate("tie", NARRATOR_LINES.tie);
+          return;
+        }
+
+        const eliminated = topVoted[0];
+        eliminated.alive = false;
+        renderVoteList();
+        const msg = NARRATOR_LINES.eliminated(eliminated.name);
+        statusEl.textContent = `${msg} (${ROLE_INFO[eliminated.role].title})`;
+        narrate("eliminated", msg);
+
+        checkWinCondition();
+      });
+
+      nextNightBtn.addEventListener("click", () => {
+        if (checkWinCondition()) return;
+        nightNumber++;
+        startNightSequence();
+        startAmbient("night");
+        showScreen(nightScreen);
+      });
+
+      function resetToSetup() {
+        stopAmbient();
+        clearNightTimers();
+        showScreen(setupScreen);
+      }
+
+      resetFromRevealBtn.addEventListener("click", resetToSetup);
+      abortNightBtn.addEventListener("click", resetToSetup);
+      resetFromDayBtn.addEventListener("click", resetToSetup);
+      playAgainBtn.addEventListener("click", resetToSetup);
+      const ambientBtn = document.getElementById("ambientBtn");
+      let ambientEnabled = true;
+      let audioCtx = null;
+      let ambientNodes = null;
+      let currentAmbientMode = null;
+
+      function ensureAudioContext() {
+        const AudioContextClass =
+          window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return null;
+        if (!audioCtx) {
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function stopAmbient() {
+        currentAmbientMode = null;
+        if (!ambientNodes) return;
+        if (ambientNodes.chirpInterval)
+          clearInterval(ambientNodes.chirpInterval);
+        if (ambientNodes.batInterval) clearInterval(ambientNodes.batInterval);
+        ambientNodes.sources.forEach((src) => {
+          try {
+            src.stop();
+          } catch (_) {}
+        });
+        ambientNodes.sources.forEach((src) => {
+          try {
+            src.disconnect();
+          } catch (_) {}
+        });
+        ambientNodes = null;
+      }
+
+      function playBatChirp(ctx, masterGain) {
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        const startFreq = 2600 + Math.random() * 1100;
+        const endFreq = 1200 + Math.random() * 600;
+        osc.frequency.setValueAtTime(startFreq, now);
+        osc.frequency.exponentialRampToValueAtTime(endFreq, now + 0.085);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.022, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
+
+        osc.connect(gain);
+        gain.connect(masterGain);
+        osc.start(now);
+        osc.stop(now + 0.1);
+      }
+
+      function playBirdChirp(ctx, masterGain) {
+        const now = ctx.currentTime;
+        const notes = 2 + Math.floor(Math.random() * 2);
+        for (let i = 0; i < notes; i++) {
+          const t = now + i * 0.13;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          const baseFreq = 2100 + Math.random() * 1400;
+          osc.frequency.setValueAtTime(baseFreq, t);
+          osc.frequency.exponentialRampToValueAtTime(
+            baseFreq * (1.15 + Math.random() * 0.2),
+            t + 0.05
+          );
+          osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.85, t + 0.1);
+
+          gain.gain.setValueAtTime(0.0001, t);
+          gain.gain.linearRampToValueAtTime(0.035, t + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.105);
+
+          osc.connect(gain);
+          gain.connect(masterGain);
+          osc.start(t);
+          osc.stop(t + 0.11);
+        }
+      }
+
+      function startAmbient(mode) {
+        if (!ambientEnabled) {
+          stopAmbient();
+          return;
+        }
+        if (currentAmbientMode === mode && ambientNodes) return;
+
+        stopAmbient();
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+
+        currentAmbientMode = mode;
+        const masterGain = ctx.createGain();
+        masterGain.gain.setValueAtTime(0.0001, ctx.currentTime);
+        masterGain.gain.linearRampToValueAtTime(1, ctx.currentTime + 1.2);
+        masterGain.connect(ctx.destination);
+
+        const sources = [];
+
+        if (mode === "night") {
+          const bufferSize = ctx.sampleRate * 3;
+          const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+          const data = noiseBuffer.getChannelData(0);
+          let b0 = 0,
+            b1 = 0,
+            b2 = 0;
+          for (let i = 0; i < bufferSize; i++) {
+            const white = Math.random() * 2 - 1;
+            b0 = 0.997 * b0 + white * 0.029;
+            b1 = 0.985 * b1 + white * 0.032;
+            b2 = 0.95 * b2 + white * 0.048;
+            data[i] = (b0 + b1 + b2 + white * 0.18) * 0.4;
+          }
+
+          const windSource = ctx.createBufferSource();
+          windSource.buffer = noiseBuffer;
+          windSource.loop = true;
+
+          const filter = ctx.createBiquadFilter();
+          filter.type = "bandpass";
+          filter.frequency.setValueAtTime(360, ctx.currentTime);
+          filter.Q.setValueAtTime(1.8, ctx.currentTime);
+
+          const lfo = ctx.createOscillator();
+          const lfoGain = ctx.createGain();
+          lfo.frequency.setValueAtTime(0.14, ctx.currentTime);
+          lfoGain.gain.setValueAtTime(180, ctx.currentTime);
+          lfo.connect(lfoGain);
+          lfoGain.connect(filter.frequency);
+
+          const windGain = ctx.createGain();
+          windGain.gain.setValueAtTime(0.18, ctx.currentTime);
+
+          windSource.connect(filter);
+          filter.connect(windGain);
+          windGain.connect(masterGain);
+
+          windSource.start();
+          lfo.start();
+          sources.push(windSource, lfo);
+
+          const batInterval = setInterval(() => {
+            if (
+              ambientEnabled &&
+              currentAmbientMode === "night" &&
+              Math.random() < 0.65
+            ) {
+              playBatChirp(ctx, masterGain);
+            }
+          }, 2800);
+
+          ambientNodes = { sources, batInterval };
+        } else if (mode === "morning") {
+          const chirpInterval = setInterval(() => {
+            if (
+              ambientEnabled &&
+              currentAmbientMode === "morning" &&
+              Math.random() < 0.8
+            ) {
+              playBirdChirp(ctx, masterGain);
+            }
+          }, 1650);
+
+          playBirdChirp(ctx, masterGain);
+          ambientNodes = { sources, chirpInterval };
+        }
+      }
+
+      ambientBtn.addEventListener("click", () => {
+        ambientEnabled = !ambientEnabled;
+        ambientBtn.textContent = ambientEnabled
+          ? "🍃 خلفية: شغّالة"
+          : "🔇 خلفية: مطفأة";
+        if (!ambientEnabled) {
+          stopAmbient();
+        } else {
+          ensureAudioContext();
+          if (!nightScreen.classList.contains("hidden")) {
+            startAmbient("night");
+          } else if (!dayScreen.classList.contains("hidden")) {
+            startAmbient("morning");
+          }
+        }
+      });
+      const boostBtn = document.getElementById("boostBtn");
+      let soundBoosted = true;
+
+      function getAmbientScale() {
+        return soundBoosted ? 2.4 : 1.0;
+      }
+
+      function applyAmbientBoost() {
+        if (!audioCtx || !ambientNodes || !ambientNodes.masterGain) return;
+        const target = ambientEnabled ? getAmbientScale() : 0.0001;
+        ambientNodes.masterGain.gain.setTargetAtTime(
+          target,
+          audioCtx.currentTime,
+          0.08
+        );
+      }
+
+      const _origStartAmbient = startAmbient;
+      startAmbient = function (mode) {
+        _origStartAmbient(mode);
+        if (ambientNodes && audioCtx && !ambientNodes.masterGain) {
+          const scale = getAmbientScale();
+          const g = audioCtx.createGain();
+          g.gain.setValueAtTime(scale, audioCtx.currentTime);
+          ambientNodes.sources.forEach((src) => {
+            try {
+              src.disconnect();
+              src.connect(g);
+            } catch (_) {}
+          });
+          g.connect(audioCtx.destination);
+          ambientNodes.masterGain = g;
+        } else {
+          applyAmbientBoost();
+        }
+      };
+
+      const _origSpeakFallback = speakFallback;
+      speakFallback = function (text) {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        const selectedIdx = voiceSelect.value;
+        if (selectedIdx !== "" && availableVoices[Number(selectedIdx)]) {
+          utterance.voice = availableVoices[Number(selectedIdx)];
+          utterance.lang = availableVoices[Number(selectedIdx)].lang;
+        } else {
+          utterance.lang = "ar-TN";
+        }
+        utterance.volume = 1.0;
+        utterance.rate = soundBoosted ? 0.95 : 0.9;
+        window.speechSynthesis.speak(utterance);
+        audioSourceStatus.textContent =
+          "يقرأ بصوت المتصفح الاحتياطي (أقصى مستوى صوت).";
+      };
+
+      function updateBoostButtonText() {
+        boostBtn.textContent = soundBoosted ? "📢 صوت: قوي" : "🔉 صوت: عادي";
+      }
+
+      boostBtn.addEventListener("click", () => {
+        soundBoosted = !soundBoosted;
+        updateBoostButtonText();
+        ensureAudioContext();
+        applyAmbientBoost();
+      });
+
+      updateBoostButtonText();
+      function playWolfFunnyExitSound() {
+        if (!ambientEnabled) return;
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+
+        const scale =
+          typeof soundBoosted !== "undefined" && soundBoosted ? 2.4 : 1.0;
+        const now = ctx.currentTime;
+
+        const master = ctx.createGain();
+        master.gain.setValueAtTime(0.85 * scale, now);
+        master.connect(ctx.destination);
+
+        // 1) صوت هواء/نفس قصير (🗯💨)
+        const duration = 0.55;
+        const bufferSize = Math.floor(ctx.sampleRate * duration);
+        const puffBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = puffBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          const env = Math.sin((i / bufferSize) * Math.PI);
+          data[i] = (Math.random() * 2 - 1) * env;
+        }
+
+        const puffSource = ctx.createBufferSource();
+        puffSource.buffer = puffBuffer;
+
+        const puffFilter = ctx.createBiquadFilter();
+        puffFilter.type = "bandpass";
+        puffFilter.frequency.setValueAtTime(520, now);
+        puffFilter.frequency.exponentialRampToValueAtTime(210, now + duration);
+        puffFilter.Q.setValueAtTime(1.4, now);
+
+        const puffGain = ctx.createGain();
+        puffGain.gain.setValueAtTime(0.001, now);
+        puffGain.gain.linearRampToValueAtTime(0.32, now + 0.05);
+        puffGain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+        puffSource.connect(puffFilter);
+        puffFilter.connect(puffGain);
+        puffGain.connect(master);
+        puffSource.start(now);
+        puffSource.stop(now + duration);
+
+        // 2) نبرة مضحكة هابطة مع اهتزاز خفيف (😅)
+        const osc = ctx.createOscillator();
+        const vibrato = ctx.createOscillator();
+        const vibratoGain = ctx.createGain();
+        const toneGain = ctx.createGain();
+
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(430, now + 0.04);
+        osc.frequency.exponentialRampToValueAtTime(145, now + 0.52);
+
+        vibrato.type = "sine";
+        vibrato.frequency.setValueAtTime(18, now + 0.04);
+        vibratoGain.gain.setValueAtTime(26, now + 0.04);
+        vibrato.connect(vibratoGain);
+        vibratoGain.connect(osc.frequency);
+
+        toneGain.gain.setValueAtTime(0.001, now);
+        toneGain.gain.linearRampToValueAtTime(0.18, now + 0.06);
+        toneGain.gain.exponentialRampToValueAtTime(0.001, now + 0.54);
+
+        osc.connect(toneGain);
+        toneGain.connect(master);
+
+        osc.start(now + 0.04);
+        vibrato.start(now + 0.04);
+        osc.stop(now + 0.55);
+        vibrato.stop(now + 0.55);
+      }
+
+      // نربطو الصوت تلقائياً كي يخرج لاعب يكون دوره ذئب (Werewolf)
+      const _origResolveClick = resolveVoteBtn.onclick;
+      resolveVoteBtn.addEventListener("click", () => {
+        setTimeout(() => {
+          const lastDeadWolf = [...gamePlayers]
+            .reverse()
+            .find((p) => !p.alive && p.role === "Werewolf");
+          if (
+            lastDeadWolf &&
+            statusEl.textContent.includes(lastDeadWolf.name)
+          ) {
+            playWolfFunnyExitSound();
+          }
+        }, 60);
+      });
+      function playWolfFunnyExitSound() {
+        if (!ambientEnabled) return;
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+
+        const trigger = () => {
+          const scale =
+            typeof soundBoosted !== "undefined" && soundBoosted ? 3.0 : 1.4;
+          const now = ctx.currentTime;
+
+          const master = ctx.createGain();
+          master.gain.setValueAtTime(Math.min(1.0, 0.9 * scale), now);
+          master.connect(ctx.destination);
+
+          // 1) صوت إخراج نفس/هواء واضح (🗯💨)
+          const duration = 0.65;
+          const bufferSize = Math.floor(ctx.sampleRate * duration);
+          const puffBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+          const data = puffBuffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            const env = Math.sin((i / bufferSize) * Math.PI);
+            data[i] = (Math.random() * 2 - 1) * env;
+          }
+
+          const puffSource = ctx.createBufferSource();
+          puffSource.buffer = puffBuffer;
+
+          const puffFilter = ctx.createBiquadFilter();
+          puffFilter.type = "bandpass";
+          puffFilter.frequency.setValueAtTime(650, now);
+          puffFilter.frequency.exponentialRampToValueAtTime(
+            190,
+            now + duration
+          );
+          puffFilter.Q.setValueAtTime(1.2, now);
+
+          const puffGain = ctx.createGain();
+          puffGain.gain.setValueAtTime(0.001, now);
+          puffGain.gain.linearRampToValueAtTime(0.55, now + 0.05);
+          puffGain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+          puffSource.connect(puffFilter);
+          puffFilter.connect(puffGain);
+          puffGain.connect(master);
+          puffSource.start(now);
+          puffSource.stop(now + duration);
+
+          // 2) صوت كوميدي هابط متموج (😅)
+          const osc = ctx.createOscillator();
+          const lfo = ctx.createOscillator();
+          const lfoGain = ctx.createGain();
+          const toneGain = ctx.createGain();
+
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(480, now + 0.03);
+          osc.frequency.exponentialRampToValueAtTime(135, now + 0.6);
+
+          const lowpass = ctx.createBiquadFilter();
+          lowpass.type = "lowpass";
+          lowpass.frequency.setValueAtTime(1400, now + 0.03);
+
+          lfo.type = "sine";
+          lfo.frequency.setValueAtTime(22, now + 0.03);
+          lfoGain.gain.setValueAtTime(35, now + 0.03);
+          lfo.connect(lfoGain);
+          lfoGain.connect(osc.frequency);
+
+          toneGain.gain.setValueAtTime(0.001, now);
+          toneGain.gain.linearRampToValueAtTime(0.28, now + 0.05);
+          toneGain.gain.exponentialRampToValueAtTime(0.001, now + 0.62);
+
+          osc.connect(lowpass);
+          lowpass.connect(toneGain);
+          toneGain.connect(master);
+
+          osc.start(now + 0.03);
+          lfo.start(now + 0.03);
+          osc.stop(now + 0.63);
+          lfo.stop(now + 0.63);
+        };
+
+        if (ctx.state === "suspended") {
+          ctx.resume().then(trigger).catch(trigger);
+        } else {
+          trigger();
+        }
+      }
+
+      // نراقبوا التغيير في رسالة الإقصاء باش يخدم الصوت فور خروج ذئب
+      let lastCheckedElimination = "";
+      const statusObserver = new MutationObserver(() => {
+        const txt = statusEl.textContent || "";
+        if (!txt || txt === lastCheckedElimination) return;
+        if (txt.includes("خرج من اللعبة") && txt.includes("ذئب")) {
+          lastCheckedElimination = txt;
+          playWolfFunnyExitSound();
+        }
+      });
+      statusObserver.observe(statusEl, {
+        childList: true,
+        characterData: true,
+        subtree: true,
+      });
+      // ضع إعدادات مشروع Firebase Realtime Database هنا لتفعيل المزامنة بين التليفونات الكل
+      const FIREBASE_DB_URL = https; //console.firebase.google.com/project/werewolf-bf31f/database/werewolf-bf31f-default-rtdb/data/~2F?fb_gclid=CjwKCAiAoL_YBhAnEiwADSU8Ev8LZAhknUVmzCmkStNJelU2n8N_d3bykm5U64RekhLtGtV9MPrCgBoCVxQQAvD_BwE&fb_utm_campaign=Cloud-SS-DR-Firebase-FY26-global-gsem-1713590&fb_utm_content=text-ad&fb_utm_medium=cpc&fb_utm_source=google&fb_utm_term=KW_firebase%20console; // مثال: 'https://your-project-default-rtdb.firebaseio.com'
+
+      const roomCodeInput = document.getElementById("roomCodeInput");
+      const createRoomBtn = document.getElementById("createRoomBtn");
+      const joinRoomBtn = document.getElementById("joinRoomBtn");
+      const roomStatus = document.getElementById("roomStatus");
+
+      let currentRoomCode = "";
+      let lastPlayedCueTs = 0;
+      let roomPollTimer = null;
+
+      function generateRoomCode() {
+        return String(Math.floor(1000 + Math.random() * 9000));
+      }
+
+      function setRoomStatus(msg) {
+        if (roomStatus) roomStatus.textContent = msg;
+      }
+
+      function broadcastNarratorCue(cueKey, fallbackText) {
+        if (!currentRoomCode || !FIREBASE_DB_URL) return;
+        const payload = {
+          cueKey,
+          text: fallbackText || "",
+          ts: Date.now(),
+        };
+        lastPlayedCueTs = payload.ts;
+
+        const base = FIREBASE_DB_URL.replace(/\/+$/, "");
+        fetch(
+          `${base}/werewolf_rooms/${encodeURIComponent(
+            currentRoomCode
+          )}/cue.json`,
+          {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          }
+        ).catch(() => {});
+      }
+
+      function startRoomListener(code) {
+        if (roomPollTimer) {
+          clearInterval(roomPollTimer);
+          roomPollTimer = null;
+        }
+        if (!code || !FIREBASE_DB_URL) return;
+
+        const base = FIREBASE_DB_URL.replace(/\/+$/, "");
+        const url = `${base}/werewolf_rooms/${encodeURIComponent(
+          code
+        )}/cue.json`;
+
+        roomPollTimer = setInterval(() => {
+          fetch(url)
+            .then((res) => (res.ok ? res.json() : null))
+            .then((data) => {
+              if (!data || !data.ts || !data.cueKey) return;
+              if (data.ts > lastPlayedCueTs) {
+                lastPlayedCueTs = data.ts;
+                if (voiceEnabled && typeof narrate === "function") {
+                  narrate(data.cueKey, data.text || "");
+                }
+              }
+            })
+            .catch(() => {});
+        }, 1200);
+      }
+
+      function connectToRoom(code) {
+        const clean = (code || "").trim().toUpperCase();
+        if (!clean) return;
+        currentRoomCode = clean;
+        if (roomCodeInput) roomCodeInput.value = clean;
+
+        if (!FIREBASE_DB_URL) {
+          setRoomStatus(
+            `الغرفة: ${clean} — أضف رابط FIREBASE_DB_URL باش يوصل الصوت للتليفونات الكل.`
+          );
+          return;
+        }
+
+        setRoomStatus(
+          `متصل بالغرفة: ${clean} (صوت الراوي متزامن مع التليفونات الكل).`
+        );
+        startRoomListener(clean);
+      }
+
+      if (createRoomBtn) {
+        createRoomBtn.addEventListener("click", () => {
+          connectToRoom(generateRoomCode());
+        });
+      }
+
+      if (joinRoomBtn) {
+        joinRoomBtn.addEventListener("click", () => {
+          connectToRoom(roomCodeInput ? roomCodeInput.value : "");
+        });
+      }
+
+      // نربطو narrate باش تبث الإشارة للغرفة وقت يشتغل صوت الراوي
+      if (typeof narrate === "function") {
+        const _origNarrate = narrate;
+        narrate = function (cueKey, fallbackText) {
+          _origNarrate(cueKey, fallbackText);
+          broadcastNarratorCue(cueKey, fallbackText);
+        };
+      }
+      const playerNameInput = document.getElementById("playerNameInput");
+      const addPlayerBtn = document.getElementById("addPlayerBtn");
+      const playerListEl = document.getElementById("playerList");
+      const statusEl = document.getElementById("status");
+
+      window.werewolfPlayers = Array.isArray(window.werewolfPlayers)
+        ? window.werewolfPlayers
+        : [];
+
+      function setRoomOrPlayerStatus(msg) {
+        if (statusEl) statusEl.textContent = msg;
+      }
+
+      function renderPlayerList() {
+        if (!playerListEl) return;
+        playerListEl.innerHTML = "";
+
+        window.werewolfPlayers.forEach((name, index) => {
+          const li = document.createElement("li");
+          li.textContent = `${index + 1}. ${name}`;
+          playerListEl.appendChild(li);
+        });
+
+        if (
+          typeof window.players !== "undefined" &&
+          Array.isArray(window.players)
+        ) {
+          window.players.length = 0;
+          window.werewolfPlayers.forEach((n) => window.players.push(n));
+        }
+      }
+
+      function addNewPlayer() {
+        if (!playerNameInput) return;
+        const name = playerNameInput.value.trim();
+
+        if (!name) {
+          setRoomOrPlayerStatus("اكتب اسم اللاعب أولاً.");
+          playerNameInput.focus();
+          return;
+        }
+
+        const duplicate = window.werewolfPlayers.some(
+          (p) => p.toLowerCase() === name.toLowerCase()
+        );
+        if (duplicate) {
+          setRoomOrPlayerStatus(`"${name}" موجود في القائمة.`);
+          return;
+        }
+
+        window.werewolfPlayers.push(name);
+        playerNameInput.value = "";
+        playerNameInput.focus();
+        renderPlayerList();
+        setRoomOrPlayerStatus(
+          `تمت إضافة ${name} (المجموع: ${window.werewolfPlayers.length})`
+        );
+      }
+
+      if (addPlayerBtn) {
+        addPlayerBtn.addEventListener("click", addNewPlayer);
+      }
+
+      if (playerNameInput) {
+        playerNameInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            addNewPlayer();
+          }
+        });
+      }
+    </script>
+    <script>
+      window.forceAddPlayer = function () {
+        var input = document.getElementById("playerNameInput");
+        var statusBox = document.getElementById("status");
+
+        if (!input) return;
+
+        var list = document.getElementById("playerList");
+        if (!list) {
+          list = document.createElement("ul");
+          list.id = "playerList";
+          list.className = "player-list";
+          var parentRow = input.closest(".input-row") || input.parentNode;
+          parentRow.insertAdjacentElement("afterend", list);
+        }
+
+        var name = (input.value || "").trim();
+        if (!name) {
+          if (statusBox) statusBox.textContent = "اكتب اسم اللاعب أولاً.";
+          input.focus();
+          return;
+        }
+
+        window.werewolfPlayers = window.werewolfPlayers || [];
+        window.werewolfPlayers.push(name);
+
+        if (typeof players !== "undefined" && Array.isArray(players)) {
+          players.push(name);
+        }
+
+        list.innerHTML = "";
+        for (var i = 0; i < window.werewolfPlayers.length; i++) {
+          var li = document.createElement("li");
+          li.textContent = i + 1 + ". " + window.werewolfPlayers[i];
+          list.appendChild(li);
+        }
+
+        input.value = "";
+        input.focus();
+        if (statusBox) {
+          statusBox.textContent =
+            "تمت إضافة " +
+            name +
+            " (المجموع: " +
+            window.werewolfPlayers.length +
+            ")";
+        }
+      };
+    </script>
+  </body>
+</html>
